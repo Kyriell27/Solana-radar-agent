@@ -1,0 +1,282 @@
+{
+  "data": [
+    {
+      "id": "solana_5oLar9xK2mPqWzRvTnB4cXdYeFhGjKmNpQrStUvWxYz",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.004182",
+        "quote_token_price_usd": "187.42",
+        "base_token_price_native_currency": "2.2313520435385767e-05",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "2.2313520435385767e-05",
+        "quote_token_price_base_token": "44815.87757054041",
+        "address": "5oLar9xK2mPqWzRvTnB4cXdYeFhGjKmNpQrStUvWxYz",
+        "name": "SOLAR / SOL",
+        "pool_created_at": "2026-12-11T02:14:00Z",
+        "fdv_usd": "4182000",
+        "market_cap_usd": "3940000",
+        "price_change_percentage": {
+          "m5": "1.43",
+          "h1": "8.6",
+          "h6": "24.72",
+          "h24": "41.2"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 210,
+            "sells": 152,
+            "buyers": 140,
+            "sellers": 101
+          },
+          "h1": {
+            "buys": 1052,
+            "sells": 763,
+            "buyers": 701,
+            "sellers": 509
+          },
+          "h6": {
+            "buys": 4210,
+            "sells": 3055,
+            "buyers": 2806,
+            "sellers": 2036
+          },
+          "h24": {
+            "buys": 8420,
+            "sells": 6110,
+            "buyers": 5613,
+            "sellers": 4073
+          }
+        },
+        "volume_usd": {
+          "m5": "8000.0",
+          "h1": "96000",
+          "h6": "336600.0",
+          "h24": "612000"
+        },
+        "reserve_in_usd": "184000"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_SoLar9xK2mPqWzRvTnB4cXdYeFhGjKmNpQrStUvWxYz",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "raydium",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_3GoLdX5mNpQrStUvWxYz9xK2mPqWzRvTnB4cXdYeFhG",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "2684.5",
+        "quote_token_price_usd": "187.42",
+        "base_token_price_native_currency": "14.32344466972575",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "14.32344466972575",
+        "quote_token_price_base_token": "0.06981560812069286",
+        "address": "3GoLdX5mNpQrStUvWxYz9xK2mPqWzRvTnB4cXdYeFhG",
+        "name": "GOLDX / SOL",
+        "pool_created_at": "2026-12-10T18:40:00Z",
+        "fdv_usd": "26845000",
+        "market_cap_usd": "26845000",
+        "price_change_percentage": {
+          "m5": "0.07",
+          "h1": "0.4",
+          "h6": "0.66",
+          "h24": "1.1"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 16,
+            "sells": 12,
+            "buyers": 10,
+            "sellers": 8
+          },
+          "h1": {
+            "buys": 80,
+            "sells": 64,
+            "buyers": 53,
+            "sellers": 42
+          },
+          "h6": {
+            "buys": 320,
+            "sells": 256,
+            "buyers": 213,
+            "sellers": 170
+          },
+          "h24": {
+            "buys": 640,
+            "sells": 512,
+            "buyers": 426,
+            "sellers": 341
+          }
+        },
+        "volume_usd": {
+          "m5": "783.3333333333334",
+          "h1": "9400",
+          "h6": "48400.00000000001",
+          "h24": "88000"
+        },
+        "reserve_in_usd": "96000"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_GoLdX5mNpQrStUvWxYz9xK2mPqWzRvTnB4cXdYeFhGj",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "orca",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_4MoonCat7hJkPqWzRvTnB4cXdYeFhGjKmNpQrStUvW",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "9.13e-07",
+        "quote_token_price_usd": "187.42",
+        "base_token_price_native_currency": "4.871411802369011e-09",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "4.871411802369011e-09",
+        "quote_token_price_base_token": "205279299.01423877",
+        "address": "4MoonCat7hJkPqWzRvTnB4cXdYeFhGjKmNpQrStUvW",
+        "name": "MOONCAT / SOL",
+        "pool_created_at": "2026-12-11T06:58:00Z",
+        "fdv_usd": "913000",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "14.67",
+          "h1": "88.0",
+          "h6": "187.2",
+          "h24": "312.0"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 49,
+            "sells": 10,
+            "buyers": 33,
+            "sellers": 6
+          },
+          "h1": {
+            "buys": 247,
+            "sells": 51,
+            "buyers": 165,
+            "sellers": 34
+          },
+          "h6": {
+            "buys": 990,
+            "sells": 205,
+            "buyers": 660,
+            "sellers": 136
+          },
+          "h24": {
+            "buys": 1980,
+            "sells": 410,
+            "buyers": 1320,
+            "sellers": 273
+          }
+        },
+        "volume_usd": {
+          "m5": "1833.3333333333333",
+          "h1": "22000",
+          "h6": "22550.000000000004",
+          "h24": "41000"
+        },
+        "reserve_in_usd": "6820"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_MoonCat7hJkPqWzRvTnB4cXdYeFhGjKmNpQrStUvWx",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "raydium",
+            "type": "dex"
+          }
+        }
+      }
+    }
+  ],
+  "included": [
+    {
+      "id": "solana_SoLar9xK2mPqWzRvTnB4cXdYeFhGjKmNpQrStUvWxYz",
+      "type": "token",
+      "attributes": {
+        "address": "SoLar9xK2mPqWzRvTnB4cXdYeFhGjKmNpQrStUvWxYz",
+        "name": "Solar Protocol",
+        "symbol": "SOLAR",
+        "image_url": null,
+        "coingecko_coin_id": null,
+        "decimals": 6
+      }
+    },
+    {
+      "id": "solana_GoLdX5mNpQrStUvWxYz9xK2mPqWzRvTnB4cXdYeFhGj",
+      "type": "token",
+      "attributes": {
+        "address": "GoLdX5mNpQrStUvWxYz9xK2mPqWzRvTnB4cXdYeFhGj",
+        "name": "GoldX Tokenized",
+        "symbol": "GOLDX",
+        "image_url": null,
+        "coingecko_coin_id": null,
+        "decimals": 6
+      }
+    },
+    {
+      "id": "solana_MoonCat7hJkPqWzRvTnB4cXdYeFhGjKmNpQrStUvWx",
+      "type": "token",
+      "attributes": {
+        "address": "MoonCat7hJkPqWzRvTnB4cXdYeFhGjKmNpQrStUvWx",
+        "name": "MoonCat",
+        "symbol": "MOONCAT",
+        "image_url": null,
+        "coingecko_coin_id": null,
+        "decimals": 6
+      }
+    },
+    {
+      "id": "solana_So11111111111111111111111111111111111111112",
+      "type": "token",
+      "attributes": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL",
+        "image_url": null,
+        "coingecko_coin_id": null,
+        "decimals": 6
+      }
+    }
+  ]
+}

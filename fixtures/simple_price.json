@@ -1,0 +1,22 @@
+{
+  "solana": {
+    "usd": 187.42,
+    "usd_24h_change": 3.84
+  },
+  "bonk": {
+    "usd": 2.184e-05,
+    "usd_24h_change": 6.4
+  },
+  "dogwifcoin": {
+    "usd": 1.284,
+    "usd_24h_change": -3.2
+  },
+  "jupiter-exchange-solana": {
+    "usd": 0.512,
+    "usd_24h_change": 2.1
+  },
+  "popcat": {
+    "usd": 0.8421,
+    "usd_24h_change": 64.8
+  }
+}

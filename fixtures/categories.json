@@ -1,0 +1,44 @@
+[
+  {
+    "id": "meme-token",
+    "name": "Meme",
+    "market_cap": 58400000000,
+    "market_cap_change_24h": 9.84,
+    "content": "Meme coins",
+    "top_3_coins": [
+      "https://assets.coingecko.com/coins/images/1/thumb/dogecoin.png"
+    ],
+    "volume_24h": 8940000000,
+    "updated_at": "2026-12-11T07:00:00Z"
+  },
+  {
+    "id": "decentralized-finance-defi",
+    "name": "DeFi",
+    "market_cap": 112000000000,
+    "market_cap_change_24h": 2.31,
+    "content": "Decentralized finance",
+    "top_3_coins": [],
+    "volume_24h": 9120000000,
+    "updated_at": "2026-12-11T07:00:00Z"
+  },
+  {
+    "id": "tokenized-assets",
+    "name": "Tokenized Assets",
+    "market_cap": 24600000000,
+    "market_cap_change_24h": 0.62,
+    "content": "Tokenized real-world assets",
+    "top_3_coins": [],
+    "volume_24h": 1840000000,
+    "updated_at": "2026-12-11T07:00:00Z"
+  },
+  {
+    "id": "solana-ecosystem",
+    "name": "Solana Ecosystem",
+    "market_cap": 148000000000,
+    "market_cap_change_24h": 4.05,
+    "content": "Solana ecosystem",
+    "top_3_coins": [],
+    "volume_24h": 11300000000,
+    "updated_at": "2026-12-11T07:00:00Z"
+  }
+]
