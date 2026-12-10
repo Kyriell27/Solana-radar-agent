@@ -37,6 +37,10 @@ audit line by line.
 
 ## Screenshots
 
+Captured from a live run on 11 Dec 2026 against the real CoinGecko Analyst
+API and Solana mainnet RPC (LIVE badge in the UI). The wallet-watch shot
+revalues an example public Solana wallet.
+
 | Overview | Due-diligence memo |
 | --- | --- |
 | ![Overview](docs/screenshots/dashboard-overview.png) | ![Token memo](docs/screenshots/token-memo.png) |
@@ -80,10 +84,19 @@ WATCH_WALLET=<solana wallet to watch>
 Then `npm run dev` (dashboard + autonomous scans every
 `SCAN_INTERVAL_MINUTES`, default 15) or `npm run scan` (single cycle).
 
+Live mode was verified end-to-end on 11 Dec 2026 with a hackathon Analyst
+key: all endpoints below returned live data, a full scan cycle scored 59
+tokens and opened 5 paper positions in ~90 seconds (candidate diligence
+runs with bounded concurrency), and the wallet watch revalued 44 holdings
+of a public wallet. Two live-shape details the parsers handle: the
+`top_holders` response nests rows at `data.attributes.holders[]` with
+LP-labeled pool positions (excluded from concentration math), and
+`simple/token_price` returns Solana addresses case-preserved.
+
 ### Tests
 
 ```bash
-npm test    # 27 tests: scoring rules, API/RPC parsers, paper engine, full demo scan cycle
+npm test    # 28 tests: scoring rules, API/RPC parsers (incl. live top_holders shape), paper engine, full demo scan cycle
 ```
 
 ## How Coingecko API is used

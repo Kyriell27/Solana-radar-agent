@@ -165,7 +165,9 @@ export function verdictFor(risk: RiskScore, symbol: string | null): string {
   const worst = negatives[0];
   switch (risk.grade) {
     case "A":
-      return `${name} passes Radar's safety screen (score ${risk.score}/100). Authorities and holder distribution look clean; still size positions for memecoin-grade volatility.`;
+      return worst
+        ? `${name} passes Radar's safety screen (score ${risk.score}/100), with one watch item: ${worst.evidence.toLowerCase()}. Still size positions for memecoin-grade volatility.`
+        : `${name} passes Radar's safety screen (score ${risk.score}/100). Authorities and holder distribution look clean; still size positions for memecoin-grade volatility.`;
     case "B":
       return `${name} is tradeable with caution (score ${risk.score}/100). Main watch item: ${worst ? worst.evidence.toLowerCase() : "moderate risk factors"}.`;
     case "C":

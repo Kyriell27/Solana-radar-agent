@@ -307,10 +307,19 @@ export async function runScanCycle(
   const viasByToken = new Map(candidates.map((c) => [c.tokenAddress, c.vias]));
 
   // 2) DILIGENCE + 3) SCORE
-  const memos: TokenMemo[] = [];
-  for (const candidate of candidates) {
-    memos.push(await buildMemo(candidate, market, solana, now, demoData));
-  }
+  // Bounded concurrency: each memo is independent network work (CoinGecko +
+  // Solana RPC). Results are collected in candidate order so downstream
+  // sorting and decisions stay deterministic.
+  const memoSlots: TokenMemo[] = new Array(candidates.length);
+  let nextIdx = 0;
+  const workers = Array.from({ length: Math.min(5, candidates.length) }, async () => {
+    while (nextIdx < candidates.length) {
+      const i = nextIdx++;
+      memoSlots[i] = await buildMemo(candidates[i], market, solana, now, demoData);
+    }
+  });
+  await Promise.all(workers);
+  const memos: TokenMemo[] = memoSlots;
   memos.sort((a, b) => b.risk.score - a.risk.score);
   const memoMap = new Map(memos.map((m) => [m.tokenAddress, m]));
 

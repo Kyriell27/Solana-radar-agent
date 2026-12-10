@@ -116,13 +116,22 @@ export function parseTokenInfo(json: any, source: string): TokenInfo | null {
 
 /** Parse GET /onchain/networks/solana/tokens/{address}/top_holders */
 export function parseTopHolders(json: any, source: string): HolderConcentration | null {
-  const rows = json?.data;
+  // Live Analyst shape: data.attributes.holders[] {rank,address,label,amount,percentage}
+  // Recorded-fixture shape: data[] rows with attributes{address,amount,percentage}
+  const liveRows = json?.data?.attributes?.holders;
+  const rows = Array.isArray(liveRows) ? liveRows : json?.data;
   if (!Array.isArray(rows) || rows.length === 0) return null;
-  const holders: TopHolder[] = rows.map((r: any) => ({
-    address: str(r?.attributes?.address) ?? "",
-    amountUi: num(r?.attributes?.amount),
-    percentage: num(r?.attributes?.percentage),
+  const parsed = rows.map((r: any) => ({
+    address: str(r?.address ?? r?.attributes?.address) ?? "",
+    amountUi: num(r?.amount ?? r?.attributes?.amount),
+    percentage: num(r?.percentage ?? r?.attributes?.percentage),
+    label: typeof r?.label === "string" ? r.label : null,
   }));
+  // LP pool positions are locked liquidity, not dump-risk wallets; the live
+  // API labels them "LP". Exclude them from concentration figures.
+  const holders: TopHolder[] = parsed
+    .filter((h) => h.label !== "LP")
+    .map(({ label: _label, ...h }) => h);
   const pcts = holders.map((h) => h.percentage).filter((p): p is number => p !== null);
   return {
     topHolders: holders,
@@ -266,7 +275,10 @@ export class LiveCoinGeckoProvider implements MarketDataProvider {
       const q = new URLSearchParams({ contract_addresses: addresses.join(","), vs_currencies: "usd" });
       const json = await this.get(`/simple/token_price/solana?${q}`);
       for (const addr of addresses) {
-        out.set(addr, { priceUsd: num(json?.[addr.toLowerCase()]?.usd), source: src });
+        // Solana addresses are case-sensitive base58 and the live API returns
+        // them case-preserved; recorded fixtures key them lowercased.
+        const hit = json?.[addr] ?? json?.[addr.toLowerCase()];
+        out.set(addr, { priceUsd: num(hit?.usd), source: src });
       }
     } catch {
       for (const addr of addresses) out.set(addr, { priceUsd: null, source: src });
@@ -326,7 +338,7 @@ export class FixtureCoinGeckoProvider implements MarketDataProvider {
     const out = new Map<string, { priceUsd: number | null; source: string }>();
     for (const addr of addresses) {
       out.set(addr, {
-        priceUsd: num(this.tokenPrice?.[addr.toLowerCase()]?.usd),
+        priceUsd: num((this.tokenPrice?.[addr] ?? this.tokenPrice?.[addr.toLowerCase()])?.usd),
         source: "DEMO fixture: recorded CoinGecko GET /simple/token_price/solana",
       });
     }

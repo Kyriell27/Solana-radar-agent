@@ -52,6 +52,29 @@ test("parseTopHolders computes top1/top10 percentages", () => {
   assert.ok((bonk?.top10Pct ?? 100) < 25);
 });
 
+test("parseTopHolders reads the live Analyst shape and excludes LP positions", () => {
+  // Shape verified against the live API on 2026-12-11: data.attributes.holders[]
+  const live = {
+    data: {
+      id: "solana_TokenX",
+      type: "top_holder",
+      attributes: {
+        last_updated_at: "2026-12-10T21:57:52.509Z",
+        holders: [
+          { rank: 1, address: "PoolAddr", label: "LP", amount: "46715247.067213", percentage: "4.8715", value: "53505.69" },
+          { rank: 2, address: "WhaleA", label: null, amount: "35742049.52272", percentage: "3.7272", value: "40937.45" },
+          { rank: 3, address: "WhaleB", label: null, amount: "22083316.485657", percentage: "2.3028", value: "25293.31" },
+        ],
+      },
+    },
+  };
+  const parsed = parseTopHolders(live, "src");
+  assert.ok(parsed);
+  assert.equal(parsed.topHolders.length, 2);
+  assert.ok(Math.abs((parsed.top1Pct ?? 0) - 3.7272) < 0.0001);
+  assert.ok(Math.abs((parsed.top10Pct ?? 0) - (3.7272 + 2.3028)) < 0.0001);
+});
+
 test("parseCategories filters to wanted ids", () => {
   const comps = parseCategories(load("categories.json"), ["meme-token"], "src");
   assert.equal(comps.length, 1);
