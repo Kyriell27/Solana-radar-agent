@@ -37,9 +37,10 @@ audit line by line.
 
 ## Screenshots
 
-Captured from a live run on 11 Dec 2026 against the real CoinGecko Analyst
+Captured from a live run on 14 Dec 2026 against the real CoinGecko Analyst
 API and Solana mainnet RPC (LIVE badge in the UI). The wallet-watch shot
-revalues an example public Solana wallet.
+revalues an example public Solana wallet. The demo video
+(`docs/demo-video.mp4`, under 3 minutes) walks through that same live run.
 
 | Overview | Due-diligence memo |
 | --- | --- |
@@ -88,7 +89,13 @@ Live mode was verified end-to-end on 11 Dec 2026 with a hackathon Analyst
 key: all endpoints below returned live data, a full scan cycle scored 59
 tokens and opened 5 paper positions in ~90 seconds (candidate diligence
 runs with bounded concurrency), and the wallet watch revalued 44 holdings
-of a public wallet. Two live-shape details the parsers handle: the
+of a public wallet. A fresh live run on 14 Dec 2026 (the one in the demo
+video and screenshots) scored 56 tokens: Punch graded A (100/100, top-10
+holders 8.9%, $337.8k liquidity, mint revoked) against USQR graded F
+(26/100, top-10 holders 96.8%); the paper portfolio held 5 open positions,
+skipped 36 candidates in that scan, banked a +400.3% take-profit exit, and
+stood at $14,043.61 equity from $10,000; the wallet watch revalued an
+example public wallet at $339,910,018.20 across 44 holdings. Two live-shape details the parsers handle: the
 `top_holders` response nests rows at `data.attributes.holders[]` with
 LP-labeled pool positions (excluded from concentration math), and
 `simple/token_price` returns Solana addresses case-preserved.
