@@ -1,6 +1,6 @@
 # Radar — Autonomous Solana Token Intelligence Agent — Superteam submission package
 
-Prepared 2026-12-11, refreshed 2026-12-14 with the final live run and demo video. Track: **Long Tail: AI Agents with Coingecko Data**
+Prepared 2026-12-11, refreshed 2026-12-14 with the final live run and demo video; fallback verification 2026-12-15 ~09:45 WIB: public profile still showed 1 Submission (Transit only), so Radar was NOT yet submitted. Repo re-verified public/current (main d8e0dd4), README complete, docs/demo-video.mp4 present (2:45). Remaining: user uploads the video (YouTube unlisted/Loom/X, viewable by anyone with the link), pastes the link below, and submits before the deadline. Track: **Long Tail: AI Agents with Coingecko Data**
 Listing: https://superteam.fun/earn/listing/long-tail-ai-agents-with-coingecko-data
 Deadline: **15 Dec 2026, 23:59 UTC (16 Dec 06:59 WIB)**. Results 22 Dec 2026.
 
